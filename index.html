@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Quiz App | Landing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">Quiz<span>Master</span></h1>
+  </header>
+
+  <main class="container">
+    <section class="landing card fade-in">
+      <h2>Choose a Subject</h2>
+      <p>Three subjects • 10 MCQs each • 15s per question</p>
+      <form class="subject-form" onsubmit="event.preventDefault(); startSelectedSubject();">
+        <div class="subject-grid">
+          <label class="subject">
+            <input type="radio" name="subject" value="html" checked>
+            <div class="subject-body">
+              <h3>HTML</h3>
+              <p>Elements, semantics, forms</p>
+            </div>
+          </label>
+          <label class="subject">
+            <input type="radio" name="subject" value="css">
+            <div class="subject-body">
+              <h3>CSS</h3>
+              <p>Selectors, layout, responsiveness</p>
+            </div>
+          </label>
+          <label class="subject">
+            <input type="radio" name="subject" value="javascript">
+            <div class="subject-body">
+              <h3>JavaScript</h3>
+              <p>Basics, DOM, ES6</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="cta-row">
+          <input type="text" id="username" class="input" placeholder="Enter your name (for leaderboard)" required>
+          <button class="btn primary">Start Quiz</button>
+        </div>
+      </form>
+
+      <div class="links">
+        <a href="leaderboard.html" class="btn ghost">View Leaderboard</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function startSelectedSubject(){
+      const sub = document.querySelector('input[name="subject"]:checked').value;
+      const name = document.getElementById('username').value.trim() || "Anonymous";
+      localStorage.setItem('currentUser', name);
+      window.location.href = 'quiz.html?subject=' + encodeURIComponent(sub);
+    }
+  </script>
+</body>
+</html>
